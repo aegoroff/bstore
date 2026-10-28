@@ -325,8 +325,7 @@ impl Sqlite {
             return Ok(());
         }
 
-        // ZeroBlob accepts only i32 so max blob size is limited to 2GB
-        let len = i32::try_from(data.len()).map_err(|_| Error::BlobSizeError)?;
+        let len = u64::try_from(data.len()).map_err(|_| Error::BlobSizeError)?;
         tx.prepare_cached("INSERT INTO blob (blake3_hash, data, size) VALUES (?1, ?2, ?3)")?
             .execute(params![hash, ZeroBlob(len), len])?;
 
