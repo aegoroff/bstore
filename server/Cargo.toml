@@ -23,7 +23,7 @@ tracing = "0.1"
 tower = { version = "0.5.3", features = ["util", "timeout"] }
 tower-http = { version = "0.7.1", features = ["add-extension", "limit", "trace"] }
 utoipa = { workspace = true, features = ["axum_extras"] }
-utoipa-swagger-ui = { version = "10.0.2", features = ["axum"] }
+utoipa-swagger-ui = { version = "10.0.2", features = ["axum", "vendored"] }
 rusqlite = { version = "0.44", features = ["bundled", "chrono", "blob", "fallible_uint"] }
 
 [dev-dependencies]
